@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Turkey Facts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-light: #e8f5e9;
+    --green-mid: #81c784;
+    --green-dark: #388e3c;
+    --pink-light: #fce4ec;
+    --pink-mid: #f48fb1;
+    --pink-dark: #c2185b;
+    --yellow-light: #fffde7;
+    --yellow-mid: #fff176;
+    --yellow-dark: #f9a825;
+    --lavender-light: #ede7f6;
+    --lavender-mid: #b39ddb;
+    --lavender-dark: #5e35b1;
+    --sky-light: #e0f7fa;
+    --sky-mid: #4dd0e1;
+    --sky-dark: #00838f;
+    --bg: #f1f8e9;
+    --text: #2e3d1f;
+    --text-light: #546e3a;
+    --white: #ffffff;
+    --shadow: rgba(56, 142, 60, 0.12);
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  header {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    background: linear-gradient(135deg, var(--green-light) 0%, var(--yellow-light) 50%, var(--pink-light) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 70%, rgba(129, 199, 132, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(244, 143, 177, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 241, 118, 0.1) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(2%, -2%) rotate(1deg); }
+    66% { transform: translate(-1%, 1%) rotate(-1deg); }
+  }
+
+  .header-icon {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--green-dark), var(--pink-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+  }
+
+  header p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    position: relative;
+  }
+
+  .tab-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem 0;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .tab-btn {
+    padding: 0.7rem 1.4rem;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .tab-btn[data-tab="domesticated"] {
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-color: var(--green-mid);
+  }
+  .tab-btn[data-tab="domesticated"].active,
+  .tab-btn[data-tab="domesticated"]:hover {
+    background: var(--green-dark);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(56, 142, 60, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn[data-tab="wild"] {
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    border-color: var(--pink-mid);
+  }
+  .tab-btn[data-tab="wild"].active,
+  .tab-btn[data-tab="wild"]:hover {
+    background: var(--pink-dark);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(194, 24, 91, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn[data-tab="baby"] {
+    background: var(--yellow-light);
+    color: var(--yellow-dark);
+    border-color: var(--yellow-mid);
+  }
+  .tab-btn[data-tab="baby"].active,
+  .tab-btn[data-tab="baby"]:hover {
+    background: var(--yellow-dark);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(249, 168, 37, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn[data-tab="nesting"] {
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
+    border-color: var(--lavender-mid);
+  }
+  .tab-btn[data-tab="nesting"].active,
+  .tab-btn[data-tab="nesting"]:hover {
+    background: var(--lavender-dark);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(94, 53, 177, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn[data-tab="difference"] {
+    background: var(--sky-light);
+    color: var(--sky-dark);
+    border-color: var(--sky-mid);
+  }
+  .tab-btn[data-tab="difference"].active,
+  .tab-btn[data-tab="difference"]:hover {
+    background: var(--sky-dark);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 131, 143, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .content-area {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+
+  .section-header p {
+    font-size: 1rem;
+    color: var(--text-light);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .flip-card {
+    height: 260px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .flip-card-front {
+    background: var(--white);
+    border: 2px solid transparent;
+  }
+
+  .flip-card-front .card-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    opacity: 0.15;
+    position: absolute;
+    top: 0.75rem;
+    left: 1.25rem;
+  }
+
+  .flip-card-front .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 0 0.5rem;
+  }
+
+  .flip-card-front .click-hint {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    text-align: left;
+    padding: 1.5rem 1.75rem;
+    color: var(--white);
+    overflow-y: auto;
+  }
+
+  /* Color themes per category */
+  .domesticated .flip-card-front { border-color: var(--green-mid); }
+  .domesticated .card-number, .domesticated .card-title { color: var(--green-dark); }
+  .domesticated .flip-card-back { background: linear-gradient(135deg, var(--green-dark), #2e7d32); }
+
+  .wild .flip-card-front { border-color: var(--pink-mid); }
+  .wild .card-number, .wild .card-title { color: var(--pink-dark); }
+  .wild .flip-card-back { background: linear-gradient(135deg, var(--pink-dark), #ad1457); }
+
+  .baby .flip-card-front { border-color: var(--yellow-mid); }
+  .baby .card-number, .baby .card-title { color: var(--yellow-dark); }
+  .baby .flip-card-back { background: linear-gradient(135deg, var(--yellow-dark), #f57f17); }
+
+  .nesting .flip-card-front { border-color: var(--lavender-mid); }
+  .nesting .card-number, .nesting .card-title { color: var(--lavender-dark); }
+  .nesting .flip-card-back { background: linear-gradient(135deg, var(--lavender-dark), #4527a0); }
+
+  /* Difference panel */
+  .difference-content {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .comparison-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+
+  .comparison-box p + p { margin-top: 1rem; }
+
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .vs-card {
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .vs-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .vs-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .vs-card ul li {
+    padding: 0.4rem 0;
+    padding-left: 1.4rem;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .vs-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .vs-wild {
+    background: linear-gradient(135deg, var(--pink-light), #fff);
+    border: 2px solid var(--pink-mid);
+  }
+  .vs-wild h3 { color: var(--pink-dark); }
+  .vs-wild ul li::before { background: var(--pink-mid); }
+
+  .vs-domestic {
+    background: linear-gradient(135deg, var(--green-light), #fff);
+    border: 2px solid var(--green-mid);
+  }
+  .vs-domestic h3 { color: var(--green-dark); }
+  .vs-domestic ul li::before { background: var(--green-mid); }
+
+  .flower-divider {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 1.5rem 0;
+    opacity: 0.4;
+    letter-spacing: 1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 700px) {
+    header h1 { font-size: 1.8rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .vs-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 0.5rem 1rem; font-size: 0.85rem; }
+    .flip-card { height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">🦃</div>
+  <h1>Fun Turkey Facts</h1>
+  <p>Click a card to flip it and reveal the full fact!</p>
+</header>
+
+<nav class="tab-container">
+  <button class="tab-btn active" data-tab="domesticated">🏠 Domesticated</button>
+  <button class="tab-btn" data-tab="wild">🌲 Wild</button>
+  <button class="tab-btn" data-tab="baby">🐣 Baby Turkeys</button>
+  <button class="tab-btn" data-tab="nesting">🪺 Nesting</button>
+  <button class="tab-btn" data-tab="difference">⚖️ Domestic vs Wild</button>
+</nav>
+
+<main class="content-area">
+
+  <!-- DOMESTICATED -->
+  <section class="tab-panel active" id="panel-domesticated">
+    <div class="section-header">
+      <h2>🏠 Domesticated Turkey Facts</h2>
+      <p>The birds we know from the dinner table</p>
+    </div>
+    <div class="cards-grid" id="cards-domesticated"></div>
+  </section>
+
+  <!-- WILD -->
+  <section class="tab-panel" id="panel-wild">
+    <div class="section-header">
+      <h2>🌲 Wild Turkey Facts</h2>
+      <p>Surprisingly athletic, incredibly clever</p>
+    </div>
+    <div class="cards-grid" id="cards-wild"></div>
+  </section>
+
+  <!-- BABY -->
+  <section class="tab-panel" id="panel-baby">
+    <div class="section-header">
+      <h2>🐣 Baby Turkey Facts</h2>
+      <p>Meet the poults — tiny, tough, and adorable</p>
+    </div>
+    <div class="cards-grid" id="cards-baby"></div>
+  </section>
+
+  <!-- NESTING -->
+  <section class="tab-panel" id="panel-nesting">
+    <div class="section-header">
+      <h2>🪺 Nesting &amp; Incubation</h2>
+      <p>How turkey eggs go from nest to hatchling</p>
+    </div>
+    <div class="cards-grid" id="cards-nesting"></div>
+  </section>
+
+  <!-- DIFFERENCE -->
+  <section class="tab-panel" id="panel-difference">
+    <div class="section-header">
+      <h2>⚖️ Domesticated vs. Wild</h2>
+      <p>Same species origin, very different birds</p>
+    </div>
+    <div class="difference-content">
+      <div class="comparison-box">
+        <p><strong>Wild turkeys</strong> (<em>Meleagris gallopavo</em>) are the original, naturally occurring species native to North America. They are lean, agile, and surprisingly capable — they can fly, run fast, and survive in diverse habitats from forests to grasslands.</p>
+        <p><strong>Domesticated turkeys</strong> are descendants of wild turkeys that were selectively bred over centuries — first by Indigenous peoples in Mexico and the American Southwest, and later by European farmers after Spanish explorers brought them back to Europe in the 1500s. Through generations of selective breeding for size and meat production, domesticated turkeys have become dramatically different from their wild ancestors.</p>
+        <p>Think of it like the difference between a <strong>wolf and a pug</strong> — same species origin, but centuries of human selection have created very different animals.</p>
+      </div>
+      <div class="vs-grid">
+        <div class="vs-card vs-wild">
+          <h3>🌲 Wild Turkey</h3>
+          <ul>
+            <li>Lean and agile build</li>
+            <li>Can fly up to 90 km/h (55 mph)</li>
+            <li>Can run 40 km/h (25 mph)</li>
+            <li>Reproduces naturally</li>
+            <li>Excellent eyesight (270° vision)</li>
+            <li>Roosts in trees at night</li>
+            <li>Mottled brown camouflage plumage</li>
+            <li>4–8 kg (8–18 lbs) typical weight</li>
+          </ul>
+        </div>
+        <div class="vs-card vs-domestic">
+          <h3>🏠 Domesticated Turkey</h3>
+          <ul>
+            <li>Broad, heavy build</li>
+            <li>Cannot fly at all</li>
+            <li>Slow and relatively sedentary</li>
+            <li>Requires artificial insemination</li>
+            <li>Bred for rapid growth</li>
+            <li>Market weight in 14–18 weeks</li>
+            <li>Often white-feathered (commercial breeds)</li>
+            <li>15–20+ kg (30–45+ lbs) typical weight</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="flower-divider">🌸 🌼 🌷 🌻 🌸</div>
+
+<footer>
+  <p>Made with 💚 — Share these facts with your coworkers!</p>
+</footer>
+
+<script>
+const factsData = {
+  domesticated: [
+    {
+      title: "They Can't Fly",
+      detail: "Domesticated turkeys have been bred to be so heavy (often 15–20+ kg / 30–45+ lbs) that their bodies are too large for their wings to support in flight. Wild turkeys, by contrast, fly just fine."
+    },
+    {
+      title: "They Can't Reproduce Naturally",
+      detail: "Most commercial broad-breasted turkey breeds are so top-heavy that they physically cannot mate on their own. Nearly all commercial turkeys are produced through artificial insemination."
+    },
+    {
+      title: "Ben Franklin & the National Bird",
+      detail: "Benjamin Franklin never actually proposed the turkey as the national bird. In a private letter to his daughter in 1784, he wrote that the bald eagle was a bird of \"bad moral character\" and that the turkey was \"a much more respectable bird.\" It was tongue-in-cheek, not a formal proposal."
+    },
+    {
+      title: "Domesticated Twice",
+      detail: "Archaeological evidence shows turkeys were independently domesticated by Indigenous peoples in both central Mexico (around 800 BC) and the American Southwest (around 200 BC) — for food in Mexico, and initially for feathers and ceremonial use in the Southwest."
+    },
+    {
+      title: "The Name Is a Mix-Up",
+      detail: "When Spanish traders brought domesticated turkeys to Europe, they were confused with guinea fowl imported through the Ottoman Empire (Turkey). The English started calling them \"Turkey birds,\" and the name stuck — even though turkeys have nothing to do with the country."
+    },
+    {
+      title: "Astonishing Growth Rate",
+      detail: "A commercially bred turkey can reach market weight (around 14–18 kg / 30–40 lbs) in just 14–18 weeks. A wild turkey takes about 5–6 months to reach a fraction of that weight."
+    },
+    {
+      title: "46 Million on Thanksgiving",
+      detail: "About 46 million turkeys are consumed on Thanksgiving in the U.S. alone each year. That's roughly one turkey for every seven Americans, all on a single day."
+    }
+  ],
+  wild: [
+    {
+      title: "They Fly at 90 km/h",
+      detail: "Wild turkeys are strong, agile fliers over short distances, reaching speeds up to 90 km/h (55 mph). They typically fly to roost in trees at night to avoid predators."
+    },
+    {
+      title: "They Run Faster Than You",
+      detail: "On the ground, wild turkeys can sprint at up to 40 km/h (25 mph) — faster than most humans can run."
+    },
+    {
+      title: "Incredible Comeback Story",
+      detail: "By the early 1900s, habitat loss and unregulated hunting had reduced the wild turkey population from an estimated 10 million to roughly 30,000. Conservation efforts brought them back to over 7 million today — one of America's greatest wildlife success stories."
+    },
+    {
+      title: "270° Vision",
+      detail: "Wild turkeys can see in color, have about 270 degrees of peripheral vision (almost all the way around their heads), and can detect motion from very far away. However, they have poor night vision, which is why they roost in trees after dark."
+    },
+    {
+      title: "Red, White, and Blue Heads",
+      detail: "A wild turkey's bare head and neck skin can shift between red, white, and blue depending on its emotional state — excitement, aggression, or courtship. They are literally red, white, and blue!"
+    },
+    {
+      title: "Armed and Dangerous",
+      detail: "Male wild turkeys (toms) have sharp bony spurs on the backs of their legs used in fights with rivals. They can be genuinely dangerous to each other — and occasionally to humans."
+    },
+    {
+      title: "They Sleep in Trees",
+      detail: "Despite their size, wild turkeys fly up into trees every evening to roost. They prefer tall hardwoods near water. This is one of the biggest surprises to people who only know the plump domesticated version."
+    },
+    {
+      title: "Excellent Memory",
+      detail: "Wild turkeys can remember specific locations of food sources and danger across large home ranges of up to 4,000 acres. Hunters often remark on how difficult they are to fool twice."
+    }
+  ],
+  baby: [
+    {
+      title: "They're Called \"Poults\"",
+      detail: "Baby turkeys are called poults — not chicks, not hatchlings. A group of poults with their mother is sometimes called a brood."
+    },
+    {
+      title: "Walking Within 24 Hours",
+      detail: "Poults can walk and feed themselves within 24 hours of hatching. They are \"precocial\" birds, hatching with eyes open, covered in downy feathers, and ready to move."
+    },
+    {
+      title: "They Imprint Immediately",
+      detail: "Poults form a strong bond with the hen right after hatching and follow her everywhere. If raised by humans, they can imprint on people instead — and will follow a person around like a puppy."
+    },
+    {
+      title: "Dangerously Vulnerable",
+      detail: "Poult mortality in the wild can be as high as 50–70% in the first 14 days. They are susceptible to cold and wet weather, predators (snakes, raccoons, hawks, crows), and disease."
+    },
+    {
+      title: "Flying at Two Weeks",
+      detail: "Wild poults develop flight feathers remarkably quickly. By about 10–14 days old, they can flutter up into low branches to roost with their mother, which dramatically improves their survival odds."
+    },
+    {
+      title: "Insect-Powered Growth",
+      detail: "While adult turkeys are omnivores, poults rely heavily on protein-rich insects — beetles, grasshoppers, spiders, caterpillars — during their first several weeks to fuel their rapid growth."
+    },
+    {
+      title: "They Talk Before Hatching",
+      detail: "In the final days of incubation, poults begin vocalizing from inside the egg with soft peeping sounds. The hen clucks back. This pre-hatch communication helps synchronize hatching so all eggs hatch within 24–36 hours."
+    },
+    {
+      title: "Born in Camouflage",
+      detail: "Poults hatch covered in tawny, brownish-yellow down with darker markings that blend perfectly into forest floors and leaf litter — essential camouflage since their primary defense is staying still and hidden."
+    }
+  ],
+  nesting: [
+    {
+      title: "Ground Nesters",
+      detail: "Unlike many birds, turkeys don't build nests in trees. The hen scratches out a shallow depression in the ground, usually at the base of a tree, under a bush, or in tall grass — anywhere with overhead and lateral cover."
+    },
+    {
+      title: "Minimalist Nest Design",
+      detail: "The nest is basically a scraped-out bowl in dirt or leaf litter, lined with whatever dead leaves and vegetation are already nearby. The hen doesn't carry materials to the nest — she just arranges what's there."
+    },
+    {
+      title: "One Egg Per Day",
+      detail: "Hens lay one egg each day (usually in the morning), then leave the nest and go about their normal routine. They don't start incubating until the clutch is complete — typically 10–12 eggs over nearly two weeks."
+    },
+    {
+      title: "Strategic Delayed Incubation",
+      detail: "By waiting to sit on the eggs until the clutch is complete, the hen ensures all eggs begin developing at the same time. This means they all hatch within a tight 24–36 hour window so the brood can leave together."
+    },
+    {
+      title: "28 Days of Dedication",
+      detail: "Once incubation begins, the hen rarely leaves — typically only for one or two brief 30-minute feeding breaks per day. She can lose significant body weight during this period, relying on fat reserves built up before nesting."
+    },
+    {
+      title: "She Turns the Eggs Regularly",
+      detail: "Like most birds, the hen periodically rotates the eggs with her beak and body to ensure even heat distribution and prevent the developing embryo from sticking to the shell membrane."
+    },
+    {
+      title: "Single Mom Does It All",
+      detail: "Hens become solitary during nesting and handle all duties alone. The tom (male) plays zero role in incubation or chick-rearing. The hen stays with the brood for 4–5 months after hatching."
+    },
+    {
+      title: "50–60% Nest Failure Rate",
+      detail: "Roughly 50–60% of wild turkey nests are destroyed by predators before hatching. Raccoons, opossums, skunks, snakes, and crows are the most common raiders. If destroyed early enough, the hen may attempt a second, smaller nest."
+    },
+    {
+      title: "Camouflage is Survival",
+      detail: "Sitting on a ground nest for 28 days is extremely dangerous. The hen's mottled brown plumage provides excellent camouflage, and she will sit perfectly motionless when a predator is near — sometimes refusing to flush until nearly stepped on."
+    },
+    {
+      title: "They Never Return to the Nest",
+      detail: "Once all poults hatch and dry off (within 24 hours), the hen leads them away from the nest permanently. From that point on, the brood is constantly on the move — feeding, resting in new spots, and eventually roosting in trees."
+    }
+  ]
+};
+
+function createCard(fact, index, category) {
+  return `
+    <div class="flip-card ${category}" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <span class="card-number">${String(index + 1).padStart(2, '0')}</span>
+          <div class="card-title">${fact.title}</div>
+          <div class="click-hint">Click to reveal →</div>
+        </div>
+        <div class="flip-card-back">
+          ${fact.detail}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+Object.keys(factsData).forEach(category => {
+  const container = document.getElementById(`cards-${category}`);
+  if (container) {
+    container.innerHTML = factsData[category]
+      .map((fact, i) => createCard(fact, i, category))
+      .join('');
+  }
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+
+    btn.classList.add('active');
+    document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+
+    document.querySelectorAll('.flip-card.flipped').forEach(card => {
+      card.classList.remove('flipped');
+    });
+  });
+});
+</script>
+
+</body>
+</html>
